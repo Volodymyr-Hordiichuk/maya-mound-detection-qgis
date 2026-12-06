@@ -1,0 +1,18 @@
+[general]
+name=Mound Review
+qgisMinimumVersion=3.28
+description=Mark polygons (e.g. detected mounds) as correct, wrong or unsure, one by one.
+version=0.1.0
+author=Volodymyr Hordiichuk
+email=volodymyr.hordiichuk2@gmail.com
+about=
+    Review tool for any polygon layer, made for the detections of the
+    Maya Mound Detector plugin. Click a polygon on the map or jump to the
+    next unreviewed one, then mark it: mound / not a mound / unsure
+    (keys 1 / 2 / 3, 0 clears, N next, P previous). The label is stored in
+    the layer itself (fields "review" and "reviewed_at"); the panel shows
+    the counts and the precision of the reviewed polygons.
+category=Vector
+tags=review,annotation,labelling,validation,archaeology
+experimental=True
+deprecated=False

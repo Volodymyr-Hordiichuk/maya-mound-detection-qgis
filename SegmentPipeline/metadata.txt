@@ -1,0 +1,19 @@
+[general]
+name=Segment Pipeline
+qgisMinimumVersion=3.28
+description=Mound detection for a whole country: AOI -> segments -> tiles -> model -> mounds.gpkg, resumable.
+version=0.1.0
+author=Volodymyr Hordiichuk
+email=volodymyr.hordiichuk2@gmail.com
+about=
+    Splits an AOI polygon into segments (~100 km2), renders each segment's
+    tiles, runs the Maya Mound Detector model on them (one or more model
+    processes), stitches the probability map of the segment and saves the
+    mound polygons. Each segment's images are deleted when it is done, so
+    disk use stays small. A stopped run continues where it stopped.
+    Needs the Maya Mound Detector plugin folder (model + model code) and a
+    Python with PyTorch.
+category=Raster
+tags=segmentation,archaeology,satellite,tiles
+experimental=True
+deprecated=False

@@ -1,0 +1,16 @@
+# Only the plugins, the dataset and the files needed to run them are in the repository;
+# everything else in this folder stays local.
+/*
+!/.gitignore
+!/README.md
+!/requirements.txt
+!/MayaMoundDetector/
+!/MoundReview/
+!/SegmentPipeline/
+!/Dataset/
+
+__pycache__/
+*.md
+!/README.md
+# only the default model is published
+/MayaMoundDetector/models/fcn_resnet50_20260509/

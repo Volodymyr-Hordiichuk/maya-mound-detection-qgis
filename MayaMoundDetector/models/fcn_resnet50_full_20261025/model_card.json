@@ -1,0 +1,67 @@
+{
+  "name": "FCN-ResNet50 full resolution 2026-10-25",
+  "architecture": "fcn_resnet50",
+  "num_classes": 1,
+  "weights": "best_model.pt",
+  "source_run": "ablation series 2026-10-25, 'full' family (native resolution, ImageNet normalisation, augmentation); closest run: full seed 43 (20261025_154048)",
+  "input": {
+    "tile_width_px": 1024,
+    "tile_height_px": 768,
+    "ground_width_m": 500.0,
+    "ground_height_m": 300.0,
+    "model_width_px": 1024,
+    "model_height_px": 768,
+    "resize": "bilinear",
+    "pixel_scale": "0-1",
+    "normalize_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "normalize_std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "output": {
+    "activation": "sigmoid",
+    "threshold": 0.98
+  },
+  "notes": [
+    "Trained at full resolution on 512x512 random crops with augmentation (flips, 90 deg rotations, colour) and ImageNet normalisation; applied to the whole 1024x768 image.",
+    "The preprocessing was identified by evaluation: native 1024x768 + ImageNet normalisation gives test Dice 0.643 / val 0.688; square 512 or no normalisation give 0.48-0.64 / 0.46-0.58.",
+    "The ground size of the training screenshots is not recorded; 600 x 450 m (0.586 m/px) is assumed.",
+    "output.threshold is the default threshold; the plugin panel can override it (remembered per model). Training used 0.5. Measured test Dice: 0.643 at 0.5, 0.614 at 0.9, 0.589 at 0.98.",
+    "TEMPORARY (2026-11-09): tile = 500 x 300 m rendered into 1024 x 768 px, i.e. non-square pixels 0.488 x 0.391 m (rendered square at 0.391 m and resized horizontally). The original 600 x 450 m / 1024 x 768 px setting is in 'input_original'; copy it back into 'input' to restore.",
+    "Weights are stored in 16-bit floats (66 MB instead of 132 MB) and converted back to 32-bit when loaded. Compared with the original 32-bit weights on 31 dataset images: max probability difference 0.05, 202 of 24.4 million pixels change class."
+  ],
+  "metrics": {
+    "train_images": 38,
+    "val_images": 8,
+    "test_images": 9,
+    "test_dice": 0.643,
+    "val_dice": 0.688,
+    "test_dice_at_threshold_0_98": 0.589
+  },
+  "input_original": {
+    "tile_width_px": 1024,
+    "tile_height_px": 768,
+    "ground_width_m": 600.0,
+    "ground_height_m": 450.0,
+    "model_width_px": 1024,
+    "model_height_px": 768,
+    "resize": "bilinear",
+    "pixel_scale": "0-1",
+    "normalize_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "normalize_std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  }
+}

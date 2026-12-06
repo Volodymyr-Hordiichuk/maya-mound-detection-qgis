@@ -1,0 +1,22 @@
+[general]
+name=Maya Mound Detector
+qgisMinimumVersion=3.28
+description=Segments Maya mounds in satellite imagery over a selected area and evaluates the result against ground-truth polygons.
+version=0.1.0
+author=Volodymyr Hordiichuk
+email=volodymyr.hordiichuk2@gmail.com
+about=
+    Select a rectangle on the map. The imagery layer is rendered into tiles,
+    a segmentation network (PyTorch, run in an external Python) predicts
+    mounds, and the result is returned as a probability raster, a binary
+    mask and a polygon layer.
+
+    Segmentation mode: raw segmentation of the area.
+    Validation mode: the same, plus comparison with a ground-truth polygon
+    layer (GT blue, correct detections green, wrong detections red) and
+    object- and pixel-level metrics (as in SemanticSegEval, Bundzel et al.
+    2020, Remote Sensing 12(22):3685).
+category=Raster
+tags=segmentation,archaeology,maya,deep learning,satellite,evaluation
+experimental=True
+deprecated=False
