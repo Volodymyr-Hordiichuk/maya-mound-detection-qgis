@@ -8,6 +8,8 @@
 !/MoundReview/
 !/SegmentPipeline/
 !/Dataset/
+!/docs
+!/Guatemala_inference
 
 __pycache__/
 *.md
